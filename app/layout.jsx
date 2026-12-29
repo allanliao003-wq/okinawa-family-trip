@@ -4,9 +4,9 @@ import RefreshButton from '@/components/RefreshButton';
 
 export const metadata = {
   title: '沖繩家族旅行',
-  description: '2027 年 2 月沖繩家族自由行：行程、景點、交通、住宿與費用',
+  description: '2027 年 2 月沖繩家族自由行：每日行程、景點歷史、美食、運動用品與優惠、日本最新制度',
 };
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#1b2f4b' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#1b2f4b', viewportFit: 'cover' };
 
 export default function RootLayout({ children }) {
   return (
@@ -24,7 +24,8 @@ export default function RootLayout({ children }) {
           </div>
         </header>
         <main className="wrap">{children}</main>
-        <footer className="wrap foot">內容約 30 秒內同步更新，重新整理即可看到最新版本</footer>
+        <footer className="wrap foot">內容約 30 秒內同步更新，按右上角「更新」即可看到最新版本</footer>
+        <Nav variant="bottom" />
       </body>
     </html>
   );

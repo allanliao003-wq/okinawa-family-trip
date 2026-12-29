@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getRows } from '@/lib/supabase';
 import { Section, Empty } from '@/components/Badge';
 
@@ -9,7 +10,8 @@ export default async function Checklist() {
   const sections = [...new Set(rows.map((r) => r.section))];
   return (
     <>
-      <h1>清單</h1>
+      <div className="crumb"><Link href="/guide">← 出發須知</Link></div>
+      <h1>行前清單</h1>
       <p className="lead">已完成 {rows.filter((r) => r.done).length} / {rows.length} 項</p>
       {rows.length === 0 && <Empty>還沒有項目</Empty>}
       {sections.map((s) => (

@@ -16,6 +16,7 @@ export default async function History() {
 
   return (
     <>
+      <div className="crumb"><Link href="/spots">← 景點</Link></div>
       <h1>琉球歷史</h1>
       <p className="lead">不懂琉球也沒關係。先看這份入門，再看每個景點在歷史上是什麼。年代與細節以現場說明牌為準。</p>
 

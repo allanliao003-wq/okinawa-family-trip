@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getRows } from '@/lib/supabase';
 import { fmtDateTime, money } from '@/lib/format';
 import { Badge, Empty } from '@/components/Badge';
@@ -9,6 +10,7 @@ export default async function Transport() {
   const rows = await getRows('transport');
   return (
     <>
+      <div className="crumb"><Link href="/guide">← 出發須知</Link></div>
       <h1>交通與租車</h1>
       <p className="lead">航班、租車與其他交通</p>
       {rows.length === 0 ? <Empty>尚無資料</Empty> : rows.map((t) => (

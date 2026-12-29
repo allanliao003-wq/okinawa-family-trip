@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getRows } from '@/lib/supabase';
 import { fmtMD, money } from '@/lib/format';
 import { Badge, Empty } from '@/components/Badge';
@@ -9,6 +10,7 @@ export default async function Lodging() {
   const rows = await getRows('lodging');
   return (
     <>
+      <div className="crumb"><Link href="/guide">← 出發須知</Link></div>
       <h1>住宿</h1>
       <p className="lead">共 5 晚。已訂：那霸 THE NEST NAHA 2 晚（2/8–2/10），讀谷民宿 3 晚（2/10–2/13）</p>
       {rows.length === 0 ? <Empty>還沒有住宿資料，確定後會更新</Empty> : rows.map((l) => (
