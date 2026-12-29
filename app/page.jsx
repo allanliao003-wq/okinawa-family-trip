@@ -45,9 +45,9 @@ export default async function Home() {
       {trip.headline_notes && (
         <Section title="重點提醒">
           <div className="card"><p style={{ margin: 0 }}>{trip.headline_notes}</p></div>
-          <Link href="/rules" className="banner hot">
-            <b>2027 日本旅遊新制度</b>
-            <span>退稅改成先付後退、沖繩住宿稅 2/1 開徵、生活道路速限 30，出發前必看 →</span>
+          <Link href="/guide" className="banner hot">
+            <b>出發須知：日本新制度</b>
+            <span>退稅先付後退、沖繩住宿稅 2/1 開徵、小路速限 30 →</span>
           </Link>
           <div className="card">
             <p style={{ margin: 0 }}>🧾 <b>回程退稅：</b>先不要托運行李，到安檢前的退稅機掃護照，綠燈再托運。<Link href="/shopping">看完整步驟</Link></p>
@@ -75,7 +75,7 @@ export default async function Home() {
           <Link href="/itinerary" className="hubcard"><b>每日行程</b><span>時間、導航、長輩安排</span></Link>
           <Link href="/shopping#sports" className="hubcard"><b>運動用品與 Outlet</b><span>網球、球鞋、運動服</span></Link>
           <Link href="/shopping#coupons" className="hubcard"><b>優惠券與退稅</b><span>結帳前先看</span></Link>
-          <Link href="/guide" className="hubcard"><b>出發須知</b><span>新制度、清單、航班住宿</span></Link>
+          <Link href="/guide" className="hubcard"><b>出發須知</b><span>證件、稅費、開車、緊急電話</span></Link>
         </div>
       </Section>
 

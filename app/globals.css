@@ -214,3 +214,11 @@ tfoot td { font-weight: 700; background: var(--sea-soft); }
 .fold summary::after { content: ' ＋'; color: var(--muted); }
 .fold[open] summary::after { content: ' －'; }
 .fold summary b { font: 700 17px var(--serif); }
+.facts-list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--sea); border-radius: 4px; }
+.facts-list li { padding: 10px 14px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.facts-list li:last-child { border-bottom: 0; }
+.facts-list b { display: block; font-size: 15px; color: var(--indigo-2); }
+.facts-list span { font-size: 16.5px; }
+.facts-list .src { display: inline-block; margin-left: 8px; font-size: 12.5px; color: var(--muted); }
+@media (prefers-color-scheme: dark) { .facts-list b { color: var(--sea); } }
+.small-hub { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 16px; }

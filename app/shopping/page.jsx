@@ -22,8 +22,8 @@ export default async function Shopping() {
   const malls = shop.filter((s) => !isSportSpot(s));
   const sportStores = stores.filter((s) => SPORT_CATS.includes(s.category));
   const sportMalls = [...new Set(sportStores.map((s) => s.mall))];
-  const tax = notes.filter((n) => n.section.startsWith('退稅'));
-  const couponTips = notes.filter((n) => n.section === '優惠券');
+  const tax = notes.filter((n) => n.section === '須知｜稅費與退稅');
+  const couponTips = notes.filter((n) => n.section === '須知｜購物優惠');
   const mallNames = [...new Set(stores.map((s) => s.mall))];
 
   return (
@@ -76,14 +76,16 @@ export default async function Shopping() {
       </Section>
 
       <Section title="退稅怎麼辦" id="tax">
-        <p className="sub">新制度的完整說明在 <Link href="/rules">日本旅遊新制度</Link>。</p>
-        {tax.map((n) => (
-          <article className="card" key={n.id}>
-            <h3>{n.title}</h3>
-            <p style={{ whiteSpace: 'pre-wrap' }}>{n.content}</p>
-            {n.source_url && <div className="links"><a href={n.source_url} target="_blank" rel="noreferrer">資料來源</a></div>}
-          </article>
-        ))}
+        <ul className="facts-list">
+          {tax.map((n) => (
+            <li key={n.id}>
+              <b>{n.title}</b>
+              <span>{n.content}</span>
+              {n.source_url && <a className="src" href={n.source_url} target="_blank" rel="noreferrer">來源</a>}
+            </li>
+          ))}
+        </ul>
+        <p className="sub"><Link href="/guide">看全部出發須知</Link></p>
       </Section>
 
       <Section title="各商場有哪些品牌" id="brands">

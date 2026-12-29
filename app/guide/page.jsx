@@ -1,62 +1,59 @@
 import Link from 'next/link';
 import { getRows } from '@/lib/supabase';
-import { Section } from '@/components/Badge';
 
 export const revalidate = 30;
 export const metadata = { title: '出發須知｜沖繩家族旅行' };
 
-const RULES_SECTION = '日本新制度';
+// 大類順序；資料在 info_notes，section 為「須知｜大類」
+const CATS = ['入境與證件', '稅費與退稅', '購物優惠', '開車', '景點時間與規定', '天氣與穿著', '緊急聯絡', '同行安排', '日文常用句'];
+const PREFIX = '須知｜';
+
+function host(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return '來源'; }
+}
 
 export default async function Guide() {
   const [notes, checklist, lodging, transport] = await Promise.all([
-    getRows('info_notes'),
+    getRows('info_notes', [['sort_order', true]]),
     getRows('checklist_items'),
     getRows('lodging'),
     getRows('transport'),
   ]);
-  const rules = notes.filter((n) => n.section === RULES_SECTION);
-  const todo = checklist.filter((c) => !c.done);
-  const infoCount = notes.filter((n) => n.section !== RULES_SECTION && n.section !== '琉球歷史入門' && !n.section.startsWith('退稅') && n.section !== '優惠券').length;
-
-  const cards = [
-    { href: '/rules', title: '日本旅遊新制度', desc: `這趟會碰到的新規定：退稅、出國稅、沖繩住宿稅、交通新規（${rules.length} 項）`, tone: 'hot' },
-    { href: '/checklist', title: '行前清單', desc: `已完成 ${checklist.length - todo.length} / ${checklist.length} 項` },
-    { href: '/transport', title: '航班與租車', desc: `${transport.length} 筆，兩台車的取還車與航班` },
-    { href: '/lodging', title: '住宿', desc: `${lodging.length} 間：那霸 2 晚、讀谷 3 晚` },
-    { href: '/info', title: '實用資訊', desc: `自駕須知、禮儀、緊急電話、日文常用句（${infoCount} 則）` },
-    { href: '/history', title: '琉球歷史入門', desc: '出發前花 5 分鐘看，景點會好看很多' },
-  ];
+  const rows = notes.filter((n) => n.section.startsWith(PREFIX));
+  const byCat = (c) => rows.filter((n) => n.section === PREFIX + c);
+  const cats = CATS.filter((c) => byCat(c).length > 0);
+  const done = checklist.filter((c) => c.done).length;
 
   return (
     <>
       <h1>出發須知</h1>
-      <p className="lead">出國前要辦的、要帶的、要知道的都在這裡。</p>
+      <p className="lead">資料查證日 2026/12/29，每則附來源。</p>
 
-      <div className="hub">
-        {cards.map((c) => (
-          <Link key={c.href} href={c.href} className={c.tone === 'hot' ? 'hubcard hot' : 'hubcard'}>
-            <b>{c.title}</b>
-            <span>{c.desc}</span>
-          </Link>
-        ))}
+      <div className="hub small-hub">
+        <Link href="/checklist" className="hubcard"><b>行前清單</b><span>{done} / {checklist.length} 完成</span></Link>
+        <Link href="/transport" className="hubcard"><b>航班與租車</b><span>{transport.length} 筆</span></Link>
+        <Link href="/lodging" className="hubcard"><b>住宿</b><span>{lodging.length} 間</span></Link>
+        <Link href="/history" className="hubcard"><b>琉球歷史</b><span>5 分鐘入門</span></Link>
       </div>
 
-      {todo.length > 0 && (
-        <Section title="還沒做的事">
-          <div className="card">
-            {todo.slice(0, 8).map((r) => (
-              <div className="check" key={r.id}>
-                <span className="box" />
-                <div>
-                  <div>{r.title}</div>
-                  {r.note && <div className="sub">{r.note}</div>}
-                </div>
-              </div>
+      <nav className="jump" aria-label="大類">
+        {cats.map((c) => <a key={c} href={`#${c}`}>{c}</a>)}
+      </nav>
+
+      {cats.map((c) => (
+        <section key={c} id={c} className="block">
+          <h2>{c}</h2>
+          <ul className="facts-list">
+            {byCat(c).map((n) => (
+              <li key={n.id}>
+                <b>{n.title}</b>
+                <span>{n.content}</span>
+                {n.source_url && <a className="src" href={n.source_url} target="_blank" rel="noreferrer">{host(n.source_url)}</a>}
+              </li>
             ))}
-            {todo.length > 8 && <div className="links"><Link href="/checklist">看全部 {todo.length} 項</Link></div>}
-          </div>
-        </Section>
-      )}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }
